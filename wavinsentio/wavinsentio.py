@@ -178,7 +178,7 @@ class WavinSentio():
     # private method for handling login
     def __login(self):
         post_data = {"returnSecureToken":True,"email":self.email,"password":self.password,"clientType":"CLIENT_TYPE_WEB"}
-        response = requests.post(self.AUTHOURIZE_URL, data=post_data)
+        response = requests.post(self.AUTHOURIZE_URL, data=post_data, timeout=10)
         if response.status_code == 401:
             raise UnauthorizedException( 'Wrong login' )
         if response.status_code != 200:
@@ -214,7 +214,7 @@ class WavinSentio():
             self.__login()
         try:
             url = urljoin(self.DEVICESERVICE, endpoint )
-            Response = requests.post(url,json=body, headers={'Content-Type':'application/json'},params=params, auth=BearerAuth(self.idToken))
+            Response = requests.post(url,json=body, headers={'Content-Type':'application/json'},params=params, auth=BearerAuth(self.idToken), timeout=10)
         except requests.exceptions.RequestException as e:
             print(f"An error occurred: {e}")
             return requests.Response()
